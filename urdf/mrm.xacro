@@ -69,21 +69,7 @@
            axis_xyz="0 1 0"
            origin_rpy="0 0 0" origin_xyz="0 0 0.8"
            parent="link_02" child="link_03" />
-  -->
-
-  <!--
-  <transmission name="trans_${link_02_name}__${link_03_name}">
-    <type>transmission_interface/SimpleTransmission</type>
-    <actuator name="motor_${link_02_name}__${link_03_name}">
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-    <joint name="${link_02_name}__${link_03_name}">
-      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
-    </joint>
-  </transmission>
-  -->
-         
-  <!--
+           
   <m_link_cylinder name="${link_03_name}"
               origin_rpy="0 0 0" origin_xyz="0 0 0.4"
               mass="57.906"
