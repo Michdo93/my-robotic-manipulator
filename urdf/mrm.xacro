@@ -20,7 +20,18 @@
            axis_xyz="0 0 1"
            origin_rpy="0 0 0" origin_xyz="0 0 0.5"
            parent="base_link" child="link_01" />
-           
+  
+  <transmission name="trans_${link_00_name}__${link_01_name}">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="${link_00_name}__${link_01_name}">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_${link_00_name}__${link_01_name}">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
   <m_link_cylinder name="${link_01_name}"
               origin_rpy="0 0 0" origin_xyz="0 0 0.2"
               mass="157.633"
@@ -34,6 +45,17 @@
            origin_rpy="0 0 0" origin_xyz="0 0 0.4"
            parent="link_01" child="link_02" />
            
+  <transmission name="trans_${link_01_name}__${link_02_name}">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="${link_01_name}__${link_02_name}">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_${link_01_name}__${link_02_name}">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
   <m_link_cylinder name="${link_02_name}"
               origin_rpy="0 0 0" origin_xyz="0 0 0.4"
               mass="57.906"
@@ -41,12 +63,27 @@
               iyy="12.679" iyz="0"
               izz="0.651"
               radius="0.15" length="0.8" />
-              
+         
+  <!--     
   <m_joint name="${link_02_name}__${link_03_name}" type="revolute"
            axis_xyz="0 1 0"
            origin_rpy="0 0 0" origin_xyz="0 0 0.8"
            parent="link_02" child="link_03" />
-           
+  -->
+
+  <!--
+  <transmission name="trans_${link_02_name}__${link_03_name}">
+    <type>transmission_interface/SimpleTransmission</type>
+    <actuator name="motor_${link_02_name}__${link_03_name}">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+    <joint name="${link_02_name}__${link_03_name}">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+  </transmission>
+  -->
+         
+  <!--
   <m_link_cylinder name="${link_03_name}"
               origin_rpy="0 0 0" origin_xyz="0 0 0.4"
               mass="57.906"
@@ -80,6 +117,10 @@
               iyy="0.479" iyz="0"
               izz="0.204"
               radius="0.15" length="0.25" />
+  -->
   <!-- END - Robot description -->
-  
+  <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+    </plugin>
+  </gazebo>
 </robot>

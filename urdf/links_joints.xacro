@@ -5,6 +5,7 @@
     <joint name="${name}" type="${type}">
       <axis xyz="${axis_xyz}" />
       <limit effort="1000.0" lower="-3.14" upper="3.14" velocity="0.5" />
+      <dynamics damping="0.7" />
       <origin rpy="${origin_rpy}" xyz="${origin_xyz}" />
       <parent link="${parent}" />
       <child link="${child}" />

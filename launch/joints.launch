@@ -1,0 +1,16 @@
+<launch>
+  <arg name="model" default="$(find mrm_description)/urdf/mrm.xacro"/>
+  <arg name="rvizconfig" default="$(find urdf_tutorial)/rviz/urdf.rviz" />
+
+  <include file="$(find mrm_description)/launch/simulation.launch" />
+
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" />
+
+  <rosparam command="load"
+            file="$(find mrm_description)/config/joints.yaml"
+            ns="mrm_description" />
+
+  <node name="r2d2_controller_spawner" pkg="controller_manager" type="spawner"
+    args="mrm_description
+          --shutdown-timeout 3"/>
+</launch>
